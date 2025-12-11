@@ -1,0 +1,119 @@
+
+-- ============================================
+-- 1) TABEL MASTER KATEGORI BARANG
+-- ============================================
+CREATE TABLE master_kategori (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  kode_kategori VARCHAR(50) NOT NULL UNIQUE,
+  nama_kategori VARCHAR(255) NOT NULL,
+  keterangan TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+-- ============================================
+-- 2) TABEL MASTER BARANG
+-- ============================================
+CREATE TABLE master_barang (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  kode_barang VARCHAR(50) NOT NULL UNIQUE,
+  nama_barang VARCHAR(255) NOT NULL,
+  tanggal_pembuatan DATE,
+  kategori_id INT,
+  satuan VARCHAR(50),
+  ada_stock TINYINT(1) DEFAULT 0,
+  keterangan TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (kategori_id)
+      REFERENCES master_kategori_barang(id)
+      ON DELETE SET NULL
+      ON UPDATE CASCADE
+) ENGINE=InnoDB;
+
+-- ============================================
+-- 3) TABEL STOCK BARANG
+-- ============================================
+CREATE TABLE stock_barang (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  barang_id INT NOT NULL,
+  stock INT NOT NULL DEFAULT 0,
+  satuan VARCHAR(50),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (barang_id)
+      REFERENCES master_barang(id)
+      ON DELETE CASCADE
+      ON UPDATE CASCADE
+) ENGINE=InnoDB;
+
+-- ============================================
+-- INSERT SAMPLE KATEGORI
+-- ============================================
+INSERT INTO master_kategori (kode_kategori, nama_kategori, keterangan) VALUES
+('KAT-001','Elektronik','Kategori elektronik'),
+('KAT-002','Sparepart','Sparepart kendaraan');
+
+-- ============================================
+-- INSERT 50 DATA MASTER BARANG
+-- ============================================
+INSERT INTO master_barang
+(kode_barang, nama_barang, tanggal_pembuatan, kategori_id, satuan, ada_stock, keterangan)
+VALUES
+('BRG-001','AC Split 1 PK','2024-01-01',1,'Unit',1,'Pendingin ruangan'),
+('BRG-002','Filter Udara Volvo','2024-01-02',2,'Pcs',1,'Filter kendaraan'),
+('BRG-003','Aki Heavy Duty','2024-01-03',2,'Pcs',0,'Aki truk'),
+('BRG-004','TV LED 32 Inch','2024-01-04',1,'Unit',1,'Televisi LED'),
+('BRG-005','Kulkas 2 Pintu','2024-01-05',1,'Unit',1,'Kapasitas besar'),
+('BRG-006','Oli Mesin Diesel','2024-01-06',2,'Liter',1,'Oli kendaraan berat'),
+('BRG-007','Kabel Listrik 10m','2024-01-07',1,'Roll',1,'Kabel tembaga'),
+('BRG-008','Kompressor Mini','2024-01-08',1,'Unit',0,'Kompressor portable'),
+('BRG-009','Busi Motor','2024-01-09',2,'Pcs',1,'Busi standar'),
+('BRG-010','Headlamp Truck','2024-01-10',2,'Pcs',1,'Lampu depan'),
+('BRG-011','Smartphone Android','2024-01-11',1,'Unit',1,'Handphone'),
+('BRG-012','Speaker Bluetooth','2024-01-12',1,'Unit',1,'Speaker portable'),
+('BRG-013','Router Wifi','2024-01-13',1,'Unit',1,'Router internet'),
+('BRG-014','CCTV Indoor','2024-01-14',1,'Unit',1,'Kamera keamanan'),
+('BRG-015','Earphone Kabel','2024-01-15',1,'Pcs',1,'Earphone standar'),
+('BRG-016','Ban Truk 24 Inch','2024-01-16',2,'Pcs',1,'Ban truk besar'),
+('BRG-017','Kampas Rem Motor','2024-01-17',2,'Pcs',1,'Brake pad'),
+('BRG-018','Shockbreaker Mobil','2024-01-18',2,'Pcs',0,'Suspensi mobil'),
+('BRG-019','Alternator Mobil','2024-01-19',2,'Unit',1,'Pengisi aki'),
+('BRG-020','Radiator Mobil','2024-01-20',2,'Unit',1,'Pendingin mesin'),
+('BRG-021','Mouse Wireless','2024-01-21',1,'Unit',1,'Mouse tanpa kabel'),
+('BRG-022','Keyboard Mechanical','2024-01-22',1,'Unit',1,'Keyboard gaming'),
+('BRG-023','Monitor 24 Inch','2024-01-23',1,'Unit',1,'Monitor full HD'),
+('BRG-024','Power Supply 650W','2024-01-24',1,'Unit',1,'PSU komputer'),
+('BRG-025','Harddisk 1TB','2024-01-25',1,'Unit',1,'Penyimpanan HDD'),
+('BRG-026','Kamera DSLR','2024-01-26',1,'Unit',1,'Kamera fotografi'),
+('BRG-027','Tripod Kamera','2024-01-27',1,'Unit',1,'Tripod aluminium'),
+('BRG-028','Drone Mini','2024-01-28',1,'Unit',0,'Drone kecil'),
+('BRG-029','Lampu LED 10W','2024-01-29',1,'Pcs',1,'Lampu hemat energi'),
+('BRG-030','Modem USB','2024-01-30',1,'Unit',1,'Modem internet'),
+('BRG-031','Suspension Bush','2024-01-31',2,'Pcs',1,'Karet suspensi'),
+('BRG-032','Gear Rantai Motor','2024-02-01',2,'Set',1,'Gear set motor'),
+('BRG-033','Klakson Mobil','2024-02-02',2,'Unit',1,'Horn mobil'),
+('BRG-034','Bearing Roda','2024-02-03',2,'Pcs',1,'Laher roda'),
+('BRG-035','Seal Oli','2024-02-04',2,'Pcs',1,'Oil seal mesin'),
+('BRG-036','Baut Roda','2024-02-05',2,'Pcs',1,'Baut mobil dan motor'),
+('BRG-037','V-Belt Kompresor','2024-02-06',2,'Pcs',0,'V-belt mesin'),
+('BRG-038','Air Filter Mobil','2024-02-07',2,'Pcs',1,'Filter udara mesin'),
+('BRG-039','Fuel Pump','2024-02-08',2,'Unit',1,'Pompa bahan bakar'),
+('BRG-040','Engine Mounting','2024-02-09',2,'Unit',1,'Karet dudukan mesin'),
+('BRG-041','Bluetooth Adapter','2024-02-10',1,'Unit',1,'Dongle Bluetooth'),
+('BRG-042','Printer Inkjet','2024-02-11',1,'Unit',1,'Printer warna'),
+('BRG-043','Scanner Dokumen','2024-02-12',1,'Unit',1,'Scanner A4'),
+('BRG-044','Flashdisk 32GB','2024-02-13',1,'Unit',1,'USB storage'),
+('BRG-045','RAM 8GB DDR4','2024-02-14',1,'Unit',1,'Memori komputer'),
+('BRG-046','Mini UPS','2024-02-15',1,'Unit',1,'UPS kecil'),
+('BRG-047','Adaptor 12V','2024-02-16',1,'Unit',1,'Adaptor listrik'),
+('BRG-048','Fan Controller','2024-02-17',1,'Unit',1,'Pengatur kipas'),
+('BRG-049','Module Relay 4 Channel','2024-02-18',1,'Unit',1,'Module elektronika'),
+('BRG-050','ECU Mobil','2024-02-20',2,'Unit',0,'Computer engine');
+
+
+-- ============================================
+-- INSERT STOCK → hanya untuk barang yang ada_stock = 1
+-- ============================================
+INSERT INTO stock_barang (barang_id, stock, satuan)
+SELECT id, FLOOR(5 + RAND() * 50), satuan
+FROM master_barang
+WHERE ada_stock = 1;

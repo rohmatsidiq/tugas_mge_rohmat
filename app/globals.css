@@ -24,3 +24,64 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.button-link {
+  color: white !important;
+}
+
+.custom-radio .ant-radio-button-wrapper-checked {
+  background: #4b5563 !important; /* gray-600 */
+  color: white !important;
+  border-color: #4b5563 !important;
+}
+
+.no-header-bg .ant-table-thead > tr > th {
+  background: transparent !important;
+}
+
+.no-header-bg .ant-table-row-expand-icon {
+  vertical-align: top !important;
+  margin-top: 4px;
+}
+
+.ant-table-expanded-row {
+  line-height: 0 !important;
+}
+
+.ant-table-expanded-row > td {
+  padding: 0 !important;
+  border: none !important;
+}
+
+.ant-table-expanded-row .expanded-content {
+  padding: 6px 0 !important;
+}
+
+.custom-tabs .ant-tabs-tab {
+  background: white !important;
+  color: black !important;
+  border-radius: 6px;
+  margin-right: 8px;
+  padding: 6px 12px !important;
+  border: 1px solid #d9d9d9;
+  transition: 0.3s ease;
+}
+
+.custom-tabs .ant-tabs-tab-active {
+  background: #1677ff !important;
+  color: white !important;
+  border-color: #1677ff !important;
+}
+
+.custom-tabs .ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: white !important;
+}
+
+.custom-tabs .ant-tabs-tab:hover {
+  border-color: #1677ff !important;
+  color: #1677ff !important;
+}
+
+.filter-bar .ant-form-item {
+  margin-bottom: 0 !important;
+}
